@@ -479,50 +479,6 @@ export interface ValidationResult {
 }
 
 // ========================
-// EXPORTACIONES CONSOLIDADAS
-// ========================
-export type {
-  // Principales
-  User,
-  Equipo,
-  Falla,
-  Movimiento,
-  Sucursal,
-  
-  // Vistas
-  VistaEquipoCompleto,
-  VistaMovimientoDetallado,
-  
-  // Requests
-  EquipoCreateRequest,
-  FallaCreateRequest,
-  MovimientoCreateRequest,
-  
-  // Filtros
-  FiltrosEquipos,
-  FiltrosFallas,
-  FiltrosMovimientos,
-  
-  // Responses
-  ApiResponse,
-  LoginResponse,
-  
-  // Estadísticas
-  DashboardStats,
-  EstadisticasFallas,
-  
-  // Estados
-  AppState,
-  LoadingState,
-  ErrorState,
-  FormState,
-  
-  // Configuración
-  AppConfig,
-  CatalogosData,
-};
-
-// ========================
 // CONSTANTES ÚTILES
 // ========================
 export const EQUIPMENT_TYPES = [
