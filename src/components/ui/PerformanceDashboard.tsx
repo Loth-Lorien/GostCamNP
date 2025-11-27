@@ -27,7 +27,7 @@ export default function PerformanceDashboard({
 }: PerformanceDashboardProps) {
   const [isExpanded, setIsExpanded] = useState(!minimized);
   const [showDetails, setShowDetails] = useState(detailed);
-  const performanceMonitor = usePerformanceMonitor();
+  const performanceMonitor = usePerformanceMonitor('PerformanceDashboard');
 
   // No mostrar en producción si devOnly está activo
   if (devOnly && process.env.NODE_ENV === 'production') {
@@ -67,7 +67,7 @@ export default function PerformanceDashboard({
           📊 Perf
           {performanceMonitor && (
             <span className="ml-1">
-              {Math.round(performanceMonitor.memoryUsage)}MB
+              {performanceMonitor.renderTime.toFixed(1)}ms
             </span>
           )}
         </button>
@@ -105,9 +105,9 @@ export default function PerformanceDashboard({
             {performanceMonitor && (
               <>
                 <div className="flex justify-between">
-                  <span>Memoria:</span>
-                  <span className={getPerformanceColor(performanceMonitor.memoryUsage, { good: 50, needs_improvement: 100 })}>
-                    {Math.round(performanceMonitor.memoryUsage)} MB
+                  <span>Re-renders:</span>
+                  <span className={getPerformanceColor(performanceMonitor.rerenders, { good: 5, needs_improvement: 20 })}>
+                    {performanceMonitor.rerenders}
                   </span>
                 </div>
                 
@@ -120,8 +120,8 @@ export default function PerformanceDashboard({
                 
                 <div className="flex justify-between">
                   <span>Re-renders:</span>
-                  <span className={getPerformanceColor(performanceMonitor.componentRenders, { good: 5, needs_improvement: 10 })}>
-                    {performanceMonitor.componentRenders}
+                  <span className={getPerformanceColor(performanceMonitor.rerenders, { good: 5, needs_improvement: 10 })}>
+                    {performanceMonitor.rerenders}
                   </span>
                 </div>
 
@@ -135,27 +135,27 @@ export default function PerformanceDashboard({
                       </span>
                     </div>
                     
-                    {navigator.connection && (
+                    {(navigator as any).connection && (
                       <div className="flex justify-between">
                         <span>Red:</span>
                         <span className="text-blue-400">
-                          {(navigator.connection as any).effectiveType}
+                          {(navigator as any).connection.effectiveType}
                         </span>
                       </div>
                     )}
                     
-                    {performance.memory && (
+                    {(performance as any).memory && (
                       <>
                         <div className="flex justify-between">
                           <span>JS Heap:</span>
                           <span className="text-purple-400">
-                            {formatBytes((performance.memory as any).usedJSHeapSize)}
+                            {formatBytes(((performance as any).memory as any).usedJSHeapSize)}
                           </span>
                         </div>
                         <div className="flex justify-between">
                           <span>Límite:</span>
                           <span className="text-purple-300">
-                            {formatBytes((performance.memory as any).jsHeapSizeLimit)}
+                            {formatBytes(((performance as any).memory as any).jsHeapSizeLimit)}
                           </span>
                         </div>
                       </>
@@ -170,8 +170,8 @@ export default function PerformanceDashboard({
           {showDetails && (
             <div className="border-t border-gray-700 p-3">
               <PerformanceAnalyzer 
-                compact={true}
-                className="text-xs"
+                showMetrics={true}
+                autoReport={false}
               />
             </div>
           )}

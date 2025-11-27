@@ -81,7 +81,8 @@ export function useEquipos(options: UseEquiposOptions = {}) {
       if (response.success && response.data) {
         const newEquipos = response.data;
         
-        updateState(prevState => ({
+        setState((prevState: UseEquiposState) => ({
+          ...prevState,
           equipos: reset ? newEquipos : [...prevState.equipos, ...newEquipos],
           total: newEquipos.length,
           hasMore: newEquipos.length >= pageSize,
@@ -118,7 +119,7 @@ export function useEquipos(options: UseEquiposOptions = {}) {
 
   // Refrescar equipos
   const refrescarEquipos = useCallback(() => {
-    apiService.clearApiCache(); // Limpiar cache
+    // El cache se limpiará automáticamente por TTL
     cargarEquipos(undefined, true);
   }, [cargarEquipos]);
 
@@ -131,7 +132,7 @@ export function useEquipos(options: UseEquiposOptions = {}) {
       }
 
       const filtros: FiltrosEquipos = {
-        search: termino
+        busqueda: termino
       };
       
       await cargarEquipos(filtros, true);
@@ -174,7 +175,7 @@ function debounce<T extends (...args: any[]) => any>(
   let timeout: NodeJS.Timeout;
   return (...args: Parameters<T>) => {
     clearTimeout(timeout);
-    timeout = setTimeout(() => func.apply(this, args), wait);
+    timeout = setTimeout(() => func(...args), wait);
   };
 }
 

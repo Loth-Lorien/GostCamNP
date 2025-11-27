@@ -15,28 +15,51 @@ const dbConfig = {
   charset: 'utf8mb4',
   timezone: '+00:00',
   ssl: {
-    rejectUnauthorized: false, // Para Azure MySQL
+    rejectUnauthorized: false,
+    minVersion: undefined,
+    maxVersion: undefined,
+    ciphers: 'ALL'
   },
-  connectTimeout: 60000,
+  connectTimeout: 30000,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 10000
 };
 
 // Pool de conexiones para mejor performance
 const pool = mysql.createPool({
   ...dbConfig,
   waitForConnections: true,
-  connectionLimit: 5, // Reducido para Azure
+  connectionLimit: 10,
+  maxIdle: 10,
+  idleTimeout: 60000,
   queueLimit: 0,
+  multipleStatements: false
 });
 
-// Función para obtener una conexión del pool
-export const getConnection = async () => {
-  try {
-    const connection = await pool.getConnection();
-    return connection;
-  } catch (error) {
-    console.error('Error connecting to the database:', error);
-    throw new Error('Failed to connect to database');
+// Función para obtener una conexión del pool con retry
+export const getConnection = async (retries = 3): Promise<mysql.PoolConnection> => {
+  let lastError: Error | undefined;
+  
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const connection = await pool.getConnection();
+      console.log(`✅ Database connection established (attempt ${attempt}/${retries})`);
+      return connection;
+    } catch (error) {
+      lastError = error as Error;
+      console.error(`❌ Database connection attempt ${attempt}/${retries} failed:`, error);
+      
+      if (attempt < retries) {
+        // Esperar antes de reintentar (exponential backoff)
+        const delay = Math.min(1000 * Math.pow(2, attempt - 1), 5000);
+        console.log(`⏳ Waiting ${delay}ms before retry...`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+    }
   }
+  
+  console.error('❌ All database connection attempts failed');
+  throw new Error(`Failed to connect to database after ${retries} attempts: ${lastError?.message}`);
 };
 
 // Función para ejecutar queries con manejo de errores

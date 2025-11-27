@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "next dev --turbopack -p 3000",
     "build": "next build --turbopack",
+    "build:ignore-warnings": "NEXT_TELEMETRY_DISABLED=1 next build --turbopack",
     "start": "next start",
     "lint": "eslint",
+    "lint:fix": "eslint --fix",
     "analyze": "ANALYZE=true npm run build",
     "analyze:windows": "set ANALYZE=true&& npm run build",
     "bundle-analyzer": "npx webpack-bundle-analyzer .next/static/chunks",

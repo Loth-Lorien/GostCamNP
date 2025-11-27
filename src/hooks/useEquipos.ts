@@ -60,8 +60,8 @@ export function useEquipos() {
         setEquipos(equiposData);
         
         // Actualizar paginación si viene en la respuesta
-        if (response.pagination) {
-          setPaginacion(response.pagination);
+        if ('pagination' in response && response.pagination) {
+          setPaginacion(response.pagination as any);
         }
       }
     } catch (error) {

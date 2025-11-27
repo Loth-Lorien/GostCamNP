@@ -4,7 +4,7 @@
 
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useReducer } from 'react';
 
 // ========================
 // TIPOS OPTIMIZADOS
@@ -220,7 +220,7 @@ function fallasReducer(state: FallasState, action: FallasAction): FallasState {
 // HOOK PRINCIPAL OPTIMIZADO
 // ========================
 export function useFallasState() {
-  const [state, dispatch] = useState(initialState);
+  const [state, dispatch] = useReducer(fallasReducer, initialState);
 
   // ========================
   // FUNCIONES OPTIMIZADAS

@@ -1,13 +1,16 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import AdvancedSearch from '@/components/ui/AdvancedSearch';
 import AdvancedFilters from '@/components/ui/AdvancedFiltersSimple';
 import FilterChips from '@/components/ui/FilterChips';
 
+// Deshabilitar prerenderizado para esta página
+export const dynamic = 'force-dynamic';
+
 export default function TestPage() {
-  const [searchValue, setSearchValue] = React.useState('');
-  const [filters, setFilters] = React.useState({});
+  const [searchValue, setSearchValue] = useState('');
+  const [filters, setFilters] = useState({});
 
   const sampleFilters = [
     {

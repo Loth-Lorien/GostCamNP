@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET() {
   try {
-    console.log('Probando conexión a localhost:8000...');
+    const pythonApiUrl = process.env.NEXT_PUBLIC_PYTHON_API_URL || 'http://localhost:8000';
+    console.log(`Probando conexión a ${pythonApiUrl}...`);
     
-    const response = await fetch('http://localhost:8000/', {
+    const response = await fetch(`${pythonApiUrl}/`, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
@@ -25,11 +26,12 @@ export async function GET() {
 
   } catch (error) {
     console.error('Error conectando con API externa:', error);
+    const pythonApiUrl = process.env.NEXT_PUBLIC_PYTHON_API_URL || 'http://localhost:8000';
     
     return NextResponse.json({
       success: false,
       error: error instanceof Error ? error.message : 'Error desconocido',
-      message: 'No se pudo conectar con localhost:8000'
+      message: `No se pudo conectar con ${pythonApiUrl}`
     }, { status: 500 });
   }
 }

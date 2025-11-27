@@ -307,7 +307,7 @@ export function useForm({
 export function useMultiStepForm(steps: string[], initialStep = 0) {
   const [currentStep, setCurrentStep] = useState(initialStep);
   const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
-  const [stepData, setStepData] = useState<Record<number, Record<string, any>>>({});
+  const [stepData, setStepDataState] = useState<Record<number, Record<string, any>>>({});
 
   const nextStep = useCallback(() => {
     if (currentStep < steps.length - 1) {
@@ -329,7 +329,7 @@ export function useMultiStepForm(steps: string[], initialStep = 0) {
   }, [steps.length]);
 
   const setStepData = useCallback((step: number, data: Record<string, any>) => {
-    setStepData(prev => ({
+    setStepDataState(prev => ({
       ...prev,
       [step]: { ...prev[step], ...data }
     }));

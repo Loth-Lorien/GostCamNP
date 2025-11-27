@@ -329,12 +329,12 @@ class OptimizedApiService {
         cache: false
       });
 
-      if (result.success && result.token) {
-        this.setToken(result.token);
+      if (result.success && result.data?.token) {
+        this.setToken(result.data.token);
         console.log('✅ Login successful');
       }
 
-      return result as LoginResponse;
+      return result.data as LoginResponse;
     } catch (error) {
       console.error('❌ Login failed:', error);
       throw error;
@@ -453,13 +453,12 @@ class OptimizedApiService {
       const testData: EquipoCreateRequest = {
         no_serie: `TEST-${Date.now()}`,
         nombreEquipo: 'Test Equipment',
-        TipoEquipo: 'Cámara',
-        marca: 'Test',
+        idTipoEquipo: 1,
         modelo: 'Test-1',
-        EstatusEquipo: 'Activo',
-        SucursalActual: 'Centro Principal',
-        fechaInstalacion: new Date().toISOString(),
-        observaciones: 'Equipo de prueba'
+        numeroActivo: 'ACT-001',
+        idUsuarios: 1,
+        idPosicion: 1,
+        idEstatus: 1
       };
 
       const result = await this.createEquipo(testData);

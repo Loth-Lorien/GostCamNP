@@ -155,7 +155,6 @@ export default function AdvancedFilters({
             key={filter.id}
             {...commonProps}
             placeholder={filter.placeholder}
-            size="sm"
             className="mb-4"
           />
         );
@@ -170,11 +169,15 @@ export default function AdvancedFilters({
           <FormSelect
             key={filter.id}
             {...commonProps}
-            placeholder={filter.placeholder || `Seleccionar ${filter.label.toLowerCase()}`}
-            options={selectOptions}
-            size="sm"
             className="mb-4"
-          />
+          >
+            <option value="">{filter.placeholder || `Seleccionar ${filter.label.toLowerCase()}`}</option>
+            {selectOptions.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </FormSelect>
         );
 
       case 'multiselect':
@@ -202,7 +205,7 @@ export default function AdvancedFilters({
                         : currentValue.filter(v => v !== option.value);
                       onChange(filter.id, newValue);
                     }}
-                    size="sm"
+                    
                   />
                   {option.count && <span className="text-gray-500 text-sm">({option.count})</span>}
                 </div>
@@ -218,22 +221,24 @@ export default function AdvancedFilters({
             label={filter.label}
             checked={Boolean(value)}
             onChange={(e) => onChange(filter.id, e.target.checked)}
-            size="sm"
+            
             className="mb-4"
           />
         );
 
       case 'date':
         return (
-          <FormInput
-            key={filter.id}
-            type="date"
-            label={filter.label}
-            value={value || ''}
-            onChange={(e) => onChange(filter.id, e.target.value)}
-            size="sm"
-            className="mb-4"
-          />
+          <div key={filter.id} className="mb-4">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              {filter.label}
+            </label>
+            <FormInput
+              type="date"
+              value={value || ''}
+              onChange={(e) => onChange(filter.id, e.target.value)}
+              className="w-full"
+            />
+          </div>
         );
 
       case 'range':
@@ -249,7 +254,7 @@ export default function AdvancedFilters({
                 placeholder="Mín"
                 value={min}
                 onChange={(e) => onChange(filter.id, [Number(e.target.value), max])}
-                size="sm"
+                
                 className="flex-1"
               />
               <FormInput
@@ -257,7 +262,7 @@ export default function AdvancedFilters({
                 placeholder="Máx"
                 value={max}
                 onChange={(e) => onChange(filter.id, [min, Number(e.target.value)])}
-                size="sm"
+                
                 className="flex-1"
               />
             </div>
@@ -287,7 +292,7 @@ export default function AdvancedFilters({
           {hasActiveFilters && (
             <MobileButton
               variant="ghost"
-              size="sm"
+              
               onClick={() => setShowOnlyActive(!showOnlyActiveState)}
               className="text-xs"
             >
@@ -299,7 +304,7 @@ export default function AdvancedFilters({
           {hasActiveFilters && (
             <MobileButton
               variant="outline"
-              size="sm"
+              
               onClick={onClear}
               leftIcon={<i className="fas fa-times" />}
             >
@@ -310,7 +315,7 @@ export default function AdvancedFilters({
           {/* Toggle expandir */}
           <MobileButton
             variant="ghost"
-            size="sm"
+            
             onClick={() => setIsExpanded(!isExpanded)}
             rightIcon={
               <i className={`fas fa-chevron-${isExpanded ? 'up' : 'down'}`} />
@@ -424,7 +429,7 @@ export default function AdvancedFilters({
               {!showSaveDialog ? (
                 <MobileButton
                   variant="outline"
-                  size="sm"
+                  
                   onClick={() => setShowSaveDialog(true)}
                   leftIcon={<i className="fas fa-save" />}
                 >
@@ -436,11 +441,11 @@ export default function AdvancedFilters({
                     value={filterName}
                     onChange={(e) => setFilterName(e.target.value)}
                     placeholder="Nombre del filtro..."
-                    size="sm"
+                    
                     className="flex-1"
                   />
                   <MobileButton
-                    size="sm"
+                    
                     onClick={handleSaveFilter}
                     disabled={!filterName.trim()}
                   >
@@ -448,7 +453,7 @@ export default function AdvancedFilters({
                   </MobileButton>
                   <MobileButton
                     variant="ghost"
-                    size="sm"
+                    
                     onClick={() => {
                       setShowSaveDialog(false);
                       setFilterName('');

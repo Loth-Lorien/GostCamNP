@@ -19,9 +19,9 @@ export type ApiMode = 'nextjs' | 'fastapi' | 'hybrid';
 
 interface RequestOptions {
   timeout?: number;
-  cache?: boolean;
+  cache?: boolean | undefined;
   skipCache?: boolean;
-  retry?: boolean;
+  retry?: boolean | undefined;
   retries?: number;
 }
 
@@ -177,9 +177,8 @@ class UnifiedApiService {
       const response = await this.makeRequest<LoginResponse>(url, {
         method: 'POST',
         body: JSON.stringify(credentials),
-        cache: false,
-        retry: false
-      });
+        skipCache: true
+      } as RequestInit & RequestOptions);
 
       if (response.success && response.token) {
         this.setToken(response.token);
@@ -194,8 +193,8 @@ class UnifiedApiService {
       const response = await this.makeRequest<LoginResponse>(url, {
         method: 'POST',
         body: JSON.stringify(credentials),
-        cache: false
-      });
+        skipCache: true
+      } as RequestInit & RequestOptions);
 
       if (response.success && response.token) {
         this.setToken(response.token);
@@ -217,8 +216,7 @@ class UnifiedApiService {
   async getDashboardStats(): Promise<ApiResponse<DashboardStats>> {
     const url = this.getApiUrl('/dashboard');
     return this.makeRequest<ApiResponse<DashboardStats>>(url, { 
-      method: 'GET',
-      cache: true 
+      method: 'GET'
     });
   }
 
@@ -249,8 +247,8 @@ class UnifiedApiService {
     return this.makeRequest<ApiResponse<any>>(url, {
       method: 'POST',
       body: JSON.stringify(equipo),
-      cache: false
-    });
+      skipCache: true
+    } as RequestInit & RequestOptions);
   }
 
   async updateEquipo(noSerie: string, equipo: Partial<EquipoCreateRequest>): Promise<ApiResponse<any>> {
@@ -258,16 +256,16 @@ class UnifiedApiService {
     return this.makeRequest<ApiResponse<any>>(url, {
       method: 'PUT',
       body: JSON.stringify(equipo),
-      cache: false
-    });
+      skipCache: true
+    } as RequestInit & RequestOptions);
   }
 
   async deleteEquipo(noSerie: string): Promise<ApiResponse<any>> {
     const url = this.getApiUrl(`/equipos/${encodeURIComponent(noSerie)}`);
     return this.makeRequest<ApiResponse<any>>(url, {
       method: 'DELETE',
-      cache: false
-    });
+      skipCache: true
+    } as RequestInit & RequestOptions);
   }
 
   // ========================
@@ -292,8 +290,8 @@ class UnifiedApiService {
     return this.makeRequest<ApiResponse<any>>(url, {
       method: 'POST',
       body: JSON.stringify(movimiento),
-      cache: false
-    });
+      skipCache: true
+    } as RequestInit & RequestOptions);
   }
 
   // ========================
@@ -301,9 +299,7 @@ class UnifiedApiService {
   // ========================
   async getCatalogos(): Promise<ApiResponse<any>> {
     const url = this.getApiUrl('/catalogos');
-    return this.makeRequest<ApiResponse<any>>(url, { 
-      cache: true 
-    });
+    return this.makeRequest<ApiResponse<any>>(url);
   }
 
   // ========================

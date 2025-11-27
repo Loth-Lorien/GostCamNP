@@ -1,8 +1,6 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/dashboard/route.js")
-R.c("server/chunks/[root-of-the-server]__60f96fc7._.js")
-R.c("server/chunks/node_modules_next_48b9435f._.js")
-R.c("server/chunks/[root-of-the-server]__fb889e81._.js")
-R.c("server/chunks/[root-of-the-server]__8f5ebbc3._.js")
-R.m(48133)
-R.m(60626)
-module.exports=R.m(60626).exports
+R.c("server/chunks/node_modules_next_4cab05a3._.js")
+R.c("server/chunks/[root-of-the-server]__459698d9._.js")
+R.m("[project]/.next-internal/server/app/api/dashboard/route/actions.js [app-rsc] (server actions loader, ecmascript)")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/dashboard/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/dashboard/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

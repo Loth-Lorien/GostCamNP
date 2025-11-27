@@ -5,9 +5,10 @@ export async function POST(request: NextRequest) {
     const { correo, contraseña } = await request.json();
     
     console.log('Intentando autenticar con API externa:', { correo });
+    const pythonApiUrl = process.env.NEXT_PUBLIC_PYTHON_API_URL || 'http://localhost:8000';
     
     // Hacer login en tu API externa
-    const response = await fetch('http://localhost:8000/autenticacion/iniciar-sesion', {
+    const response = await fetch(`${pythonApiUrl}/autenticacion/iniciar-sesion`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

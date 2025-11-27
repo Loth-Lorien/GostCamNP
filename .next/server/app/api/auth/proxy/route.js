@@ -1,7 +1,6 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/auth/proxy/route.js")
-R.c("server/chunks/[root-of-the-server]__4086a9d1._.js")
-R.c("server/chunks/[root-of-the-server]__8f5ebbc3._.js")
-R.c("server/chunks/node_modules_next_48b9435f._.js")
-R.m(6153)
-R.m(42946)
-module.exports=R.m(42946).exports
+R.c("server/chunks/node_modules_next_1be0dbfa._.js")
+R.c("server/chunks/[root-of-the-server]__496be11b._.js")
+R.m("[project]/.next-internal/server/app/api/auth/proxy/route/actions.js [app-rsc] (server actions loader, ecmascript)")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/auth/proxy/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/auth/proxy/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

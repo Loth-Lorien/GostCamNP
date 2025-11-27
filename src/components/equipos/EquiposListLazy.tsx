@@ -77,6 +77,27 @@ export default function LazyEquiposComponents({
   component, 
   ...props 
 }: LazyEquiposComponentsProps) {
+  // Proporcionar valores por defecto para componentes que los requieren
+  const defaultFiltrosProps = {
+    filtros: {
+      texto: '',
+      limite: 10,
+      pagina: 1,
+      tipoEquipo: '',
+      estatus: '',
+      sucursal: '',
+      usuarioAsignado: '',
+      fechaAltaDesde: '',
+      fechaAltaHasta: ''
+    },
+    loading: false,
+    equipos: [],
+    onFiltroChange: () => {},
+    onBuscar: () => {},
+    onLimpiarFiltros: () => {},
+    onSearchResults: () => {}
+  };
+
   return (
     <Suspense fallback={
       <div className="flex items-center justify-center py-8">
@@ -85,7 +106,7 @@ export default function LazyEquiposComponents({
       </div>
     }>
       {component === 'list' && <EquiposList {...props} />}
-      {component === 'filters' && <EquiposFiltros {...props} />}
+      {component === 'filters' && <EquiposFiltros {...defaultFiltrosProps} {...props} />}
       {component === 'alta' && <EquiposAlta {...props} />}
     </Suspense>
   );

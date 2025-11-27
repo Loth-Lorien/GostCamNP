@@ -345,6 +345,10 @@ class ApiService {
     return this.post('/api/movimientos', movimiento);
   }
 
+  async getCatalogos(): Promise<ApiResponse<Record<string, unknown[]>>> {
+    return this.get<Record<string, unknown[]>>('/api/catalogos', true, 300000); // Cache por 5 minutos
+  }
+
   // ========================
   // MÉTODOS DE UTILIDAD
   // ========================
